@@ -88,7 +88,7 @@ runs:
           tar -czf "backup_$(date +%Y%m%d_%H%M%S).tar.gz" ${{ inputs.deployment-compose-target }}/
 
     - name: Copy deployment files to host
-      uses: burnett01/rsync-deployments@8.0.4
+      uses: burnett01/rsync-deployments@9.0.4
       with:
         switches: "-avzr --delete"
         remote_host: ${{ inputs.SSH_HOST }}
@@ -100,7 +100,7 @@ runs:
 
     - name: Copy environment deployment files to host
       if: ${{ inputs.deployment-environment-source != '' }}
-      uses: burnett01/rsync-deployments@8.0.4
+      uses: burnett01/rsync-deployments@9.0.4
       with:
         switches: "-avzr"
         remote_host: ${{ inputs.SSH_HOST }}
